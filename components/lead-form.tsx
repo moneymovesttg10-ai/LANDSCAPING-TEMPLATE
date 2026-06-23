@@ -55,7 +55,10 @@ export default function LeadForm() {
 
   const inputCls =
     "w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:border-white/20 transition-all duration-200 [color-scheme:dark]";
+  const selectCls =
+    "w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-white focus:outline-none focus:ring-2 focus:border-white/20 transition-all duration-200 appearance-none cursor-pointer [color-scheme:light]";
   const inputStyle = { "--tw-ring-color": "var(--brand)", "--tw-ring-offset-width": "0px" } as React.CSSProperties;
+  const optionCls = "bg-white text-slate-900";
 
   return (
     <section
@@ -193,12 +196,12 @@ export default function LeadForm() {
                     required
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
-                    className={inputCls + " appearance-none cursor-pointer"}
+                    className={selectCls}
                     style={inputStyle}
                   >
-                    <option value="">Select a service…</option>
+                    <option value="" className={optionCls}>Select a service…</option>
                     {BUSINESS_CONFIG.form.serviceOptions.map((opt) => (
-                      <option key={opt} value={opt}>{opt}</option>
+                      <option key={opt} value={opt} className={optionCls}>{opt}</option>
                     ))}
                   </select>
                 </div>
