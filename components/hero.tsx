@@ -55,7 +55,7 @@ export default function Hero() {
               ))}
             </div>
             <span className="text-white/90 text-sm font-medium">
-              Rated 4.3 by 30+ homeowners
+              Rated 5.0 by 21 homeowners
             </span>
             <span className="hidden sm:inline-block w-px h-3.5 bg-white/20" aria-hidden="true" />
             <span className="hidden sm:inline text-white/50 text-xs">Greater Philadelphia</span>

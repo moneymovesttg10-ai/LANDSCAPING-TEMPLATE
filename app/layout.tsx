@@ -16,11 +16,11 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Best Choice Landscaping & Masonry | Premium Landscaping & Masonry — Philadelphia, PA',
+  title: "Ali's Landscaping LLC | Professional Lawn Care Service — Philadelphia, PA",
   description:
-    "Philadelphia's most trusted landscaping and masonry company. Premium lawn care, landscape design, hardscaping, and masonry. Serving the Greater Philadelphia area for 20+ years.",
+    "Woman-owned lawn care and landscaping company serving Philadelphia. Mowing, aeration, mulching, landscape design, and more. Licensed & insured — open 24 hours. 5.0 stars · 21 reviews.",
   keywords:
-    'landscaping Philadelphia, masonry Philadelphia, lawn care, hardscaping, landscape design, retaining walls, patio installation',
+    'landscaping Philadelphia, lawn care Philadelphia, mowing, aeration, fertilization, mulch, pavers, landscape design, junk removal, Ali Landscaping',
   generator: 'v0.app',
   icons: {
     icon: '/icon.svg',

@@ -52,7 +52,7 @@ export default function Services() {
             </h2>
           </div>
           <p className="text-muted-foreground text-base leading-relaxed max-w-sm">
-            From routine lawn care to custom masonry masterpieces — every aspect of your outdoor space, handled with precision.
+            From routine mowing and edging to full landscape design — every aspect of your outdoor space, handled with care.
           </p>
         </div>
 

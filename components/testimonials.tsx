@@ -146,7 +146,7 @@ export default function Testimonials() {
                 letterSpacing: "-0.02em",
               }}
             >
-              300+ Five-Star Reviews
+              21 Five-Star Reviews
             </h2>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-muted-foreground">

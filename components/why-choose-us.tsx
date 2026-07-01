@@ -71,7 +71,7 @@ export default function WhyChooseUs() {
               className="text-xs font-semibold uppercase tracking-[0.2em] mb-4 inline-block"
               style={{ color: "var(--brand)" }}
             >
-              Why Best Choice Landscaping & Masonry
+              Why Ali&apos;s Landscaping LLC
             </span>
             <h2
               className="font-serif font-bold text-foreground text-balance leading-tight"

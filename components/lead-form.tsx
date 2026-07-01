@@ -295,7 +295,7 @@ export default function LeadForm() {
                 {[
                   { icon: ShieldCheck, label: "Licensed & Insured" },
                   { icon: Clock, label: "Response within 24 hours" },
-                  { icon: Star, label: "300+ five-star reviews" },
+                  { icon: Star, label: "21 five-star reviews" },
                   { icon: CheckCircle2, label: "100% satisfaction guarantee" },
                 ].map(({ icon: Icon, label }) => (
                   <li key={label} className="flex items-center gap-3">

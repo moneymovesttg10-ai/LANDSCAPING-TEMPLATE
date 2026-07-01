@@ -4,14 +4,14 @@
 // ============================================================
 
 export const BUSINESS_CONFIG = {
-  businessName: "Best Choice Landscaping & Lawn Care, LLC",
-  tagline: "Affordable Prices, Pristine Results.",
+  businessName: "Ali's Landscaping LLC",
+  tagline: "Licensed & Insured Lawn Care Service.",
   description:
-    "Family owned and operated landscaping and lawn care company serving Philadelphia and surrounding areas. Affordable prices, pristine results.",
-  phone: "(267)-864-1450",
-  email: "estimates@bestchoicelandscaping.com",
-  address: "3021 Knorr St, Philadelphia, PA 19149",
-  license: "",
+    "Woman-owned and operated lawn care and landscaping company serving the Philadelphia area. Professional, reliable service for jobs big or small — open 24 hours.",
+  phone: "(215) 490-9561",
+  email: "astevenson@alislandscaping.com",
+  address: "Philadelphia, PA",
+  license: "Licensed & Insured",
 
   // ── Colors ───────────────────────────────────────────────
   colors: {
@@ -22,22 +22,22 @@ export const BUSINESS_CONFIG = {
 
   // ── Hero ─────────────────────────────────────────────────
   hero: {
-    headline: "Philadelphia's Top-Rated Choice for Precision Lawn Care & Landscaping",
+    headline: "Philadelphia's Trusted Choice for Professional Lawn Care & Landscaping",
     subheadline:
-      "Family owned and operated. We strive to provide excellent customer service at an affordable price. Our work speaks for itself.",
+      "Woman-owned and operated by Ali Marie Stevenson. Reliable, professional service for every property — from routine mowing to full landscape design.",
     primaryCTA: "Get Your Free Estimate",
     secondaryCTA: "View Project Showcase",
-    badge: "★★★★  4.3 Stars · 35+ Verified Local Reviews",
-    trustIndicators: ["Free Estimates", "Family Owned & Operated", "Affordable Pricing"],
+    badge: "★★★★★  5.0 Stars · 21 Verified Reviews",
+    trustIndicators: ["Licensed & Insured", "Woman-Owned & Operated", "Open 24 Hours"],
     backgroundImage: "/images/landscaped-yard.png",
   },
 
   // ── Trust Bar ────────────────────────────────────────────
   trustMetrics: [
-    { label: "Google Business Rating", value: "4.3 ★" },
-    { label: "Verified Reviews", value: "35+" },
-    { label: "ServiceAgent Score", value: "7.1/10" },
-    { label: "Business Structure", value: "Family Owned" },
+    { label: "Google Business Rating", value: "5.0 ★" },
+    { label: "Verified Reviews", value: "21" },
+    { label: "Availability", value: "Open 24 Hours" },
+    { label: "Business Structure", value: "Woman-Owned" },
   ],
 
   // ── Navbar ───────────────────────────────────────────────
@@ -48,30 +48,30 @@ export const BUSINESS_CONFIG = {
     { label: "Service Areas", href: "#areas" },
     { label: "Contact", href: "#contact" },
   ],
-  navBadge: "Family Owned & Operated · Affordable Prices",
+  navBadge: "Woman-Owned & Operated · Licensed & Insured",
 
   // ── Services ─────────────────────────────────────────────
   services: [
     {
       icon: "Leaf",
-      title: "Premium Lawn Maintenance",
+      title: "Mow / Edge / Blow",
       description:
-        "Expert mowing, edging, and full maintenance tailored for local grass types like Tall Fescue and Kentucky Bluegrass. Sharp blade cuts and full cleanup on every visit.",
-      benefits: ["Weekly & bi-weekly plans", "Sharp blade precision cuts", "Full debris cleanup"],
+        "Expert mowing, edging, and blow-off on every visit. We also handle leaf removal and hedge trimming to keep your property looking sharp year-round.",
+      benefits: ["Precision mowing & edging", "Full blow-off cleanup", "Leaf removal available"],
     },
     {
       icon: "Layers",
-      title: "Custom Landscaping & Design",
+      title: "Aeration / Seeding / Fertilization",
       description:
-        "Seasonal cleanups, mulching, core aeration, and custom plant design to keep your property looking its best year-round. Fall aeration timed perfectly for local grass types.",
-      benefits: ["Seasonal cleanups & mulching", "Core aeration & overseeding", "Affordable custom quotes"],
+        "Core aeration, overseeding, and fertilization programs tailored to your lawn. Healthier grass, thicker coverage, and lasting results season after season.",
+      benefits: ["Core aeration & overseeding", "Custom fertilization plans", "Healthier, thicker lawn"],
     },
     {
       icon: "Hammer",
-      title: "Hardscaping & Custom Masonry",
+      title: "Landscape Design & Hardscaping",
       description:
-        "Stone walkways, brickwork, retaining walls, and structural outdoor improvements built with durable materials for long-term value and curb appeal.",
-      benefits: ["Stone walkways & brickwork", "Retaining walls", "Durable long-term materials"],
+        "Mulch, pavers, gravel, and custom landscape design to transform your outdoor space. We also offer junk removal for a clean, finished result.",
+      benefits: ["Mulch, pavers & gravel", "Custom landscape design", "Junk removal available"],
     },
   ],
 
@@ -80,12 +80,12 @@ export const BUSINESS_CONFIG = {
     {
       icon: "ShieldCheck",
       title: "Licensed & Insured",
-      description: "Fully licensed in Pennsylvania with liability coverage. Your property is always protected.",
+      description: "Fully licensed and insured. Your property is always protected on every job.",
     },
     {
       icon: "Users",
-      title: "Family Owned & Operated",
-      description: "We treat every property like our own. Personal service and accountability on every job.",
+      title: "Woman-Owned & Operated",
+      description: "Personal service and accountability on every job. We treat every property like our own.",
     },
     {
       icon: "BadgeDollarSign",
@@ -100,7 +100,7 @@ export const BUSINESS_CONFIG = {
     {
       icon: "Gem",
       title: "Local Expertise",
-      description: "We know Philadelphia's grass types, soil, and seasons — and we plan every job around them.",
+      description: "We know Philadelphia-area lawns, soil, and seasons — and we plan every job around them.",
     },
     {
       icon: "ThumbsUp",
@@ -186,51 +186,51 @@ export const BUSINESS_CONFIG = {
   // ── Testimonials ─────────────────────────────────────────
   testimonials: [
     {
-      name: "Karen Hansen",
+      name: "Thomas Benson",
       location: "Philadelphia, PA",
-      text: "Very professional and reliable. They set me up with an affordable bi-weekly plan and my lawn has never looked better. I highly recommend Best Choice Landscaping to anyone in the area!",
+      text: "Ali landscaping did a great job cutting my grass. I highly appreciate their professionalism and expertise. I wish I knew about them a while ago; I believe I found my landscapers.",
       rating: 5,
       verified: true,
     },
     {
-      name: "MondoInMotion",
-      location: "Northeast Philadelphia, PA",
-      text: "My lawn looked absolutely perfect after they were done. Great pricing, very friendly crew, and they clearly take pride in their work. Highly recommend — will definitely be using them again.",
+      name: "Ahmad Hamza",
+      location: "Philadelphia, PA",
+      text: "Dealing with other local companies has been a headache but Ali landscaping has been taking care of my properties for 2 years now and can handle jobs big or small. His team is super professional and reliable service whenever you call!",
       rating: 5,
       verified: true,
     },
     {
-      name: "David & Lisa Chen",
-      location: "Chestnut Hill, PA",
-      text: "We hired them for a full spring cleanup and ongoing maintenance. The team showed up on time, communicated clearly, and left our yard spotless. Couldn't be happier with the results.",
+      name: "Muhtada Galas",
+      location: "Philadelphia, PA",
+      text: "Very professional and definitely exceeded my expectations. The young man was very knowledgeable and honest. I highly recommend their services!",
       rating: 5,
       verified: true,
     },
     {
-      name: "Marcus Williams",
-      location: "Mount Airy, PA",
-      text: "Honest pricing and great attention to detail. They trimmed our hedges, edged every walkway, and the lawn has been the envy of the block ever since. Already booked them for the season.",
+      name: "Tammy Keitt",
+      location: "Philadelphia, PA",
+      text: "I recently hired Ali Landscaping to cut my front and back lawn, and I couldn't be happier with the results. My lawn cut was so nice and neat. I am truly pleased with the services that Ali Landscaping provided. I highly recommend Ali Landscaping to anyone looking for reliable, high-quality work.",
       rating: 5,
       verified: true,
     },
     {
-      name: "Patricia O'Brien",
-      location: "Roxborough, PA",
-      text: "After trying two other companies, we finally found one that actually cares. Responsive, thorough, and they treat our property like their own. Five stars without hesitation.",
+      name: "RonBo",
+      location: "Philadelphia, PA",
+      text: "I needed a one-time cut and Ali Landscaping was the only one who wanted to do it. Came out when promised and did a great job on an overgrown lawn. Made payment very easy with PayPal or Venmo. Would use again.",
       rating: 5,
       verified: true,
     },
     {
-      name: "James & Sandra Ruiz",
-      location: "Bala Cynwyd, PA",
-      text: "From the first estimate to the final walkthrough, everything was seamless. Our backyard went from overgrown to magazine-worthy in a single visit. Highly professional crew.",
+      name: "Abdelrahman Ali",
+      location: "Philadelphia, PA",
+      text: "Absolutely excited with the results! The team transformed our outdoor space into a stunning oasis. Their attention to detail and professionalism were exceptional. From the initial consultation to the final touches, everything was handled with care. Highly recommend them for any landscaping project in the Philadelphia area!",
       rating: 5,
       verified: true,
     },
     {
-      name: "Tom Bradley",
-      location: "Manayunk, PA",
-      text: "Reliable, affordable, and they do exactly what they say they'll do. My bi-weekly service has been flawless for over a year now. Would recommend to any neighbor.",
+      name: "Theresa Alia",
+      location: "Philadelphia, PA",
+      text: "We are extremely happy with this company. The guys are great and very dependable, well-mannered, and professional. We had other companies that only showed up when they felt like it or not at all. Happy to find these guys.",
       rating: 5,
       verified: true,
     },
@@ -249,13 +249,13 @@ export const BUSINESS_CONFIG = {
 
   faqResponses: {
     "When is lawn maintenance available?":
-      "We offer flexible weekly and bi-weekly lawn maintenance plans from late March through early November. We'll work with your schedule to find the best fit.",
+      "We're open 24 hours and offer flexible lawn maintenance plans. We'll work with your schedule to find the best fit for your property.",
     "When should I aerate and overseed?":
-      "The best time for aeration and overseeding in our area is September. This timing aligns perfectly with local cool-season grasses like Tall Fescue and Kentucky Bluegrass for optimal results.",
+      "The best time for aeration and overseeding in our area is September. This timing aligns perfectly with local cool-season grasses for optimal results.",
     "How is pricing determined?":
       "Our pricing is always upfront, transparent, and based on the scope of your property. No hidden fees — what we quote is exactly what you pay.",
     "Do you offer free estimates?":
-      "Yes! We provide completely free, no-obligation estimates for all services. Just fill out the form or give us a call at (267) 864-1450.",
+      "Yes! We provide completely free, no-obligation estimates for all services. Just fill out the form or give us a call at (215) 490-9561.",
   } as Record<string, string>,
 
   // ── Lead Form ────────────────────────────────────────────
@@ -270,11 +270,12 @@ export const BUSINESS_CONFIG = {
       details: "Project Details",
     },
     serviceOptions: [
-      "Premium Lawn Maintenance",
-      "Custom Landscaping & Design",
-      "Hardscaping & Custom Masonry",
-      "Seasonal Cleanup",
-      "Core Aeration & Overseeding",
+      "Mow / Edge / Blow",
+      "Aeration / Seeding / Fertilization",
+      "Mulch / Pavers / Gravel",
+      "Leaf Removal & Hedge Trimming",
+      "Landscape Design",
+      "Junk Removal",
       "Other",
     ],
     submitLabel: "Send My Request",
@@ -284,14 +285,14 @@ export const BUSINESS_CONFIG = {
   socialLinks: {
     facebook: "#",
     instagram: "#",
-    google: "https://www.google.com/maps/search/3021+Knorr+St,+Philadelphia,+PA+19149",
+    google: "https://www.google.com/maps/search/Ali%27s+Landscaping+LLC+Philadelphia",
   },
 
   // ── Business Hours ───────────────────────────────────────
   hours: {
-    weekdays: "Mon – Fri: 8:00 AM – 5:00 PM",
-    saturday: "Sat: Closed",
-    sunday: "Sun: Closed",
+    weekdays: "Open 24 Hours",
+    saturday: "7 Days a Week",
+    sunday: "Always Available",
   },
 
   // ── Before & After ───────────────────────────────────────
