@@ -13,16 +13,10 @@ export default function Footer() {
 
   return (
     <footer
+      className="border-t border-border"
       style={{ backgroundColor: "var(--surface-dark)" }}
       aria-label="Site footer"
     >
-      {/* Top border accent */}
-      <div
-        className="h-px"
-        style={{ background: "linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.4) 50%, transparent 100%)" }}
-        aria-hidden="true"
-      />
-
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -36,11 +30,11 @@ export default function Footer() {
               >
                 <Leaf className="w-4 h-4 text-white" aria-hidden="true" />
               </div>
-              <span className="font-bold text-white text-lg">
+              <span className="font-bold text-foreground text-lg">
                 {BUSINESS_CONFIG.businessName}
               </span>
             </a>
-            <p className="text-white/50 text-sm leading-relaxed mb-5">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-5">
               {BUSINESS_CONFIG.description}
             </p>
             {/* Social links */}
@@ -51,7 +45,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-colors"
+                  className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors"
                 >
                   <Globe className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -62,7 +56,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-colors"
+                  className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors"
                 >
                   <Share2 className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -73,7 +67,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Google Reviews"
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-colors"
+                  className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors"
                 >
                   <Star className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -83,7 +77,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-5">
+            <h3 className="text-foreground font-semibold text-sm uppercase tracking-widest mb-5">
               Quick Links
             </h3>
             <nav aria-label="Footer navigation">
@@ -92,7 +86,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <button
                       onClick={() => scrollTo(link.href)}
-                      className="text-sm text-white/50 hover:text-white transition-colors"
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {link.label}
                     </button>
@@ -104,7 +98,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-5">
+            <h3 className="text-foreground font-semibold text-sm uppercase tracking-widest mb-5">
               Services
             </h3>
             <ul className="space-y-3">
@@ -112,7 +106,7 @@ export default function Footer() {
                 <li key={s.title}>
                   <button
                     onClick={() => scrollTo("#services")}
-                    className="text-sm text-white/50 hover:text-white transition-colors text-left"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors text-left"
                   >
                     {s.title}
                   </button>
@@ -123,14 +117,14 @@ export default function Footer() {
 
           {/* Contact + hours */}
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-5">
+            <h3 className="text-foreground font-semibold text-sm uppercase tracking-widest mb-5">
               Contact Us
             </h3>
             <ul className="space-y-4">
               <li>
                 <a
                   href={`tel:${BUSINESS_CONFIG.phone}`}
-                  className="flex items-start gap-3 text-sm text-white/50 hover:text-white transition-colors"
+                  className="flex items-start gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Phone className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--brand)" }} aria-hidden="true" />
                   {BUSINESS_CONFIG.phone}
@@ -139,17 +133,17 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${BUSINESS_CONFIG.email}`}
-                  className="flex items-start gap-3 text-sm text-white/50 hover:text-white transition-colors"
+                  className="flex items-start gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Mail className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--brand)" }} aria-hidden="true" />
                   {BUSINESS_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-sm text-white/50">
+              <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--brand)" }} aria-hidden="true" />
                 {BUSINESS_CONFIG.address}
               </li>
-              <li className="flex items-start gap-3 text-sm text-white/50">
+              <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--brand)" }} aria-hidden="true" />
                 <div>
                   <p>{BUSINESS_CONFIG.hours.weekdays}</p>
@@ -163,9 +157,9 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/[0.07]">
+      <div className="border-t border-border">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/25">
+          <p className="text-xs text-muted-foreground">
             © {year} {BUSINESS_CONFIG.businessName}. All rights reserved. &nbsp;{BUSINESS_CONFIG.license}
           </p>
           <button

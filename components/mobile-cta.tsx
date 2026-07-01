@@ -15,17 +15,15 @@ export default function MobileCTA() {
       className="fixed bottom-0 left-0 right-0 z-40 lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      {/* Frosted glass backdrop */}
       <div
-        className="border-t border-white/10 backdrop-blur-xl"
-        style={{ backgroundColor: "rgba(11,15,20,0.92)" }}
+        className="border-t border-border backdrop-blur-xl bg-white/95 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]"
       >
         <div className="flex items-stretch gap-0">
           {/* Call Now */}
           <a
             href={`tel:${BUSINESS_CONFIG.phone}`}
-            className="flex-1 flex flex-col items-center justify-center gap-1 py-3.5 text-white transition-all active:bg-white/5"
-            style={{ borderRight: "1px solid rgba(255,255,255,0.07)" }}
+            className="flex-1 flex flex-col items-center justify-center gap-1 py-3.5 text-foreground transition-all active:bg-muted"
+            style={{ borderRight: "1px solid var(--border)" }}
             aria-label={`Call us at ${BUSINESS_CONFIG.phone}`}
           >
             <div
@@ -35,7 +33,7 @@ export default function MobileCTA() {
             >
               <Phone className="w-4 h-4 text-white" />
             </div>
-            <span className="text-[11px] font-semibold tracking-wide text-white/80">Call Now</span>
+            <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">Call Now</span>
           </a>
 
           {/* Free Estimate — primary action */}

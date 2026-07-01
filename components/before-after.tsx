@@ -61,7 +61,7 @@ function Slider({ before, after, label, location }: {
       {/* Slider container */}
       <div
         ref={containerRef}
-        className="relative overflow-hidden rounded-2xl aspect-[4/3] cursor-col-resize select-none border border-white/[0.1] bg-white/[0.03]"
+        className="relative overflow-hidden rounded-2xl aspect-[4/3] cursor-col-resize select-none shadow-card"
         onMouseDown={onMouseDown}
         onTouchStart={onTouchStart}
         aria-label={`Before and after comparison: ${label}`}
@@ -118,9 +118,9 @@ function Slider({ before, after, label, location }: {
           className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center transition-transform hover:scale-110 border-2"
           style={{
             left: `${pct}%`,
-            backgroundColor: "var(--surface-dark)",
+            backgroundColor: "white",
             borderColor: "var(--brand)",
-            boxShadow: "0 4px 20px rgba(0,0,0,0.5), 0 0 12px rgba(16,185,129,0.3)",
+            boxShadow: "var(--shadow-card), 0 0 12px rgba(16,185,129,0.25)",
           }}
           aria-hidden="true"
         >
@@ -135,9 +135,9 @@ function Slider({ before, after, label, location }: {
           style={{
             opacity: pct < 85 ? 1 : 0,
             transition: "opacity 0.2s",
-            backgroundColor: "rgba(11,15,20,0.75)",
-            color: "var(--brand)",
-            border: "1px solid rgba(16,185,129,0.3)",
+            backgroundColor: "rgba(255,255,255,0.92)",
+            color: "var(--brand-dark)",
+            border: "1px solid var(--border)",
           }}
         >
           Before
@@ -148,9 +148,9 @@ function Slider({ before, after, label, location }: {
           style={{
             opacity: pct > 15 ? 1 : 0,
             transition: "opacity 0.2s",
-            backgroundColor: "rgba(11,15,20,0.75)",
-            color: "var(--brand)",
-            border: "1px solid rgba(16,185,129,0.3)",
+            backgroundColor: "rgba(255,255,255,0.92)",
+            color: "var(--brand-dark)",
+            border: "1px solid var(--border)",
           }}
         >
           After
@@ -159,8 +159,8 @@ function Slider({ before, after, label, location }: {
 
       {/* Caption */}
       <div className="flex items-center justify-between px-1">
-        <p className="text-sm font-semibold text-white">{label}</p>
-        <p className="text-xs text-white/40">{location}</p>
+        <p className="text-sm font-semibold text-foreground">{label}</p>
+        <p className="text-xs text-muted-foreground">{location}</p>
       </div>
     </div>
   );
@@ -174,16 +174,6 @@ export default function BeforeAfter() {
       className="section-pad relative overflow-hidden"
       style={{ backgroundColor: "var(--surface-dark-2)" }}
     >
-      {/* Brand glow from bottom */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(16,185,129,0.1) 0%, transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
-
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
         {/* Header */}
@@ -195,12 +185,12 @@ export default function BeforeAfter() {
             Transformations
           </span>
           <h2
-            className="font-serif font-bold text-white text-balance leading-tight mb-4"
+            className="font-serif font-bold text-foreground text-balance leading-tight mb-4"
             style={{ fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)", letterSpacing: "-0.02em" }}
           >
             See the Difference We Make
           </h2>
-          <p className="text-white/45 text-sm leading-relaxed mb-6">
+          <p className="text-muted-foreground text-sm leading-relaxed mb-6">
             Drag the slider to reveal the full transformation. Every project tells a story.
           </p>
 
@@ -208,9 +198,8 @@ export default function BeforeAfter() {
           <div
             className="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 rounded-full"
             style={{
-              backgroundColor: "rgba(16,185,129,0.1)",
-              color: "var(--brand)",
-              border: "1px solid rgba(16,185,129,0.2)",
+              backgroundColor: "var(--brand-light)",
+              color: "var(--brand-dark)",
             }}
           >
             <MoveHorizontal className="w-3.5 h-3.5" aria-hidden="true" />

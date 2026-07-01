@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { X, HelpCircle, Send, ChevronDown } from "lucide-react";
+import { createPortal } from "react-dom";
+import { X, MessageCircle, Send, ChevronDown } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/lib/config";
 
 type Message = {
@@ -16,19 +17,37 @@ const FALLBACK =
 let msgId = 0;
 const nextId = () => ++msgId;
 
-export default function FaqWidget() {
-  const [open, setOpen] = useState(false);
-  const [inputValue, setInputValue] = useState("");
-  const [messages, setMessages] = useState<Message[]>([
+const buildWelcomeMessages = (): Message[] => {
+  const navHint = BUSINESS_CONFIG.navLinks
+    .slice(0, 4)
+    .map((l) => l.label)
+    .join(", ");
+
+  return [
     {
       id: nextId(),
       from: "bot",
-      text: `Hi! Welcome to ${BUSINESS_CONFIG.businessName}. How can we help you today?`,
+      text: `Welcome to ${BUSINESS_CONFIG.businessName}! 👋 Glad you're here.`,
     },
-  ]);
+    {
+      id: nextId(),
+      from: "bot",
+      text: `Use the menu above to explore ${navHint}, or scroll down for our free estimate form. Tap a quick question below, or type anything — I'm happy to help!`,
+    },
+  ];
+};
+
+export default function FaqWidget() {
+  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
   const [typing, setTyping] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => setMounted(true), []);
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -75,40 +94,37 @@ export default function FaqWidget() {
     if (e.key === "Enter") handleSend();
   };
 
-  return (
+  const handleToggle = () => {
+    if (!open && !hasOpened) {
+      setHasOpened(true);
+      setMessages(buildWelcomeMessages());
+    }
+    setOpen((v) => !v);
+  };
+
+  if (!mounted) return null;
+
+  const widget = (
     <>
-      {/* FAB — positioned above mobile sticky bar on small screens */}
+      {/* FAB — fixed to viewport, above mobile sticky bar */}
       <button
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close quick answers" : "Get instant answers"}
-        className="fixed bottom-24 lg:bottom-8 right-5 sm:right-6 z-50 flex items-center gap-2.5 text-white shadow-2xl transition-all duration-300 hover:shadow-brand hover:-translate-y-0.5 active:translate-y-0"
-        style={{
-          backgroundColor: "var(--surface-dark)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          borderRadius: open ? "1rem" : "2rem",
-          padding: open ? "0.5rem 1rem 0.5rem 0.75rem" : "0.75rem 1.25rem 0.75rem 0.875rem",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.06)",
-        }}
+        onClick={handleToggle}
+        aria-label={open ? "Close chat" : "Open chat"}
+        className="fixed z-[100] flex items-center justify-center w-16 h-16 rounded-full text-white shadow-card transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0 touch-manipulation bottom-[calc(4.5rem+0.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-6 right-[max(0.75rem,env(safe-area-inset-right,0px))]"
+        style={{ backgroundColor: "var(--brand)" }}
       >
-        <div
-          className="relative w-7 h-7 rounded-full flex items-center justify-center shrink-0"
-          style={{ backgroundColor: "var(--brand)" }}
-          aria-hidden="true"
-        >
-          {!open && (
-            <span
-              className="absolute inset-0 rounded-full animate-ping opacity-40"
-              style={{ backgroundColor: "var(--brand)" }}
-            />
-          )}
-          {open
-            ? <X className="w-3.5 h-3.5 relative z-10" />
-            : <HelpCircle className="w-3.5 h-3.5 relative z-10" />
-          }
-        </div>
-        <span className="text-sm font-semibold text-white/90">
-          {open ? "Close" : "Quick Answers"}
-        </span>
+        {open
+          ? <X className="w-7 h-7" aria-hidden="true" />
+          : <MessageCircle className="w-7 h-7" aria-hidden="true" />
+        }
+        {!open && !hasOpened && (
+          <span
+            className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[1.375rem] h-[1.375rem] px-1 rounded-full bg-red-500 text-white text-[11px] font-bold leading-none shadow-sm ring-2 ring-white"
+            aria-hidden="true"
+          >
+            1
+          </span>
+        )}
       </button>
 
       {/* Chat panel */}
@@ -117,25 +133,18 @@ export default function FaqWidget() {
         aria-label="Quick answers"
         aria-modal="false"
         className={[
-          "fixed bottom-[calc(6rem+4.5rem)] lg:bottom-24 right-5 sm:right-6 z-50",
-          "w-[360px] max-w-[calc(100vw-2.5rem)] rounded-3xl overflow-hidden",
-          "flex flex-col",
+          "fixed z-[100] bottom-[calc(4.5rem+0.75rem+4rem+0.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-[calc(1.5rem+4rem+0.75rem)]",
+          "right-[max(0.75rem,env(safe-area-inset-right,0px))]",
+          "w-[360px] max-w-[calc(100vw-1.5rem-env(safe-area-inset-right,0px)-env(safe-area-inset-left,0px))] rounded-3xl overflow-hidden",
+          "flex flex-col bg-white shadow-card-hover",
           "transition-all duration-300 origin-bottom-right",
           open
             ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
             : "opacity-0 scale-95 translate-y-3 pointer-events-none",
         ].join(" ")}
-        style={{
-          backgroundColor: "var(--surface-dark)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          boxShadow: "0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04)",
-        }}
       >
         {/* Header */}
-        <div
-          className="flex items-center justify-between px-5 py-4 border-b"
-          style={{ borderColor: "rgba(255,255,255,0.08)" }}
-        >
+        <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <div className="flex items-center gap-3">
             <div
               className="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 text-white text-sm font-bold"
@@ -145,17 +154,17 @@ export default function FaqWidget() {
               {BUSINESS_CONFIG.businessName.charAt(0)}
             </div>
             <div>
-              <p className="font-semibold text-white text-sm leading-tight">{BUSINESS_CONFIG.businessName}</p>
-              <p className="text-white/40 text-xs flex items-center gap-1.5 mt-0.5">
+              <p className="font-semibold text-foreground text-sm leading-tight">{BUSINESS_CONFIG.businessName}</p>
+              <p className="text-muted-foreground text-xs flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" aria-hidden="true" />
                 Instant Help
               </p>
             </div>
           </div>
           <button
-            onClick={() => setOpen(false)}
+            onClick={handleToggle}
             aria-label="Close"
-            className="w-7 h-7 rounded-xl flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+            className="w-7 h-7 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -170,12 +179,12 @@ export default function FaqWidget() {
                   "max-w-[88%] rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed",
                   msg.from === "user"
                     ? "text-white rounded-br-sm"
-                    : "text-white/80 rounded-bl-sm",
+                    : "text-foreground/80 rounded-bl-sm bg-muted",
                 ].join(" ")}
                 style={
                   msg.from === "user"
                     ? { backgroundColor: "var(--brand)" }
-                    : { backgroundColor: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.06)" }
+                    : {}
                 }
               >
                 {msg.text}
@@ -184,13 +193,10 @@ export default function FaqWidget() {
           ))}
           {typing && (
             <div className="flex justify-start">
-              <div
-                className="rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5"
-                style={{ backgroundColor: "rgba(255,255,255,0.07)" }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white/30 animate-bounce [animation-delay:0ms]" aria-hidden="true" />
-                <span className="w-1.5 h-1.5 rounded-full bg-white/30 animate-bounce [animation-delay:150ms]" aria-hidden="true" />
-                <span className="w-1.5 h-1.5 rounded-full bg-white/30 animate-bounce [animation-delay:300ms]" aria-hidden="true" />
+              <div className="rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5 bg-muted">
+                <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30 animate-bounce [animation-delay:0ms]" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30 animate-bounce [animation-delay:150ms]" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30 animate-bounce [animation-delay:300ms]" aria-hidden="true" />
               </div>
             </div>
           )}
@@ -198,22 +204,16 @@ export default function FaqWidget() {
         </div>
 
         {/* Quick question pills */}
-        <div
-          className="px-4 pb-3 pt-3 flex flex-wrap gap-1.5 border-t"
-          style={{ borderColor: "rgba(255,255,255,0.06)" }}
-        >
+        <div className="px-4 pb-3 pt-3 flex flex-wrap gap-1.5 border-t border-border">
           {BUSINESS_CONFIG.quickQuestions.map((q) => (
             <button
               key={q}
               onClick={() => handleQuestion(q)}
-              className="text-[11px] font-medium px-3 py-1.5 rounded-full text-white/60 hover:text-white transition-all duration-200"
-              style={{ backgroundColor: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)" }}
+              className="text-[11px] font-medium px-3 py-1.5 rounded-full text-muted-foreground bg-muted hover:text-foreground transition-all duration-200"
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--brand)";
                 (e.currentTarget as HTMLButtonElement).style.color = "var(--brand)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.1)";
                 (e.currentTarget as HTMLButtonElement).style.color = "";
               }}
             >
@@ -225,10 +225,8 @@ export default function FaqWidget() {
         {/* Input */}
         <div className="px-4 pb-4">
           <div
-            className="flex items-center gap-2 rounded-2xl px-3.5 py-2.5 focus-within:ring-1 transition-shadow"
+            className="flex items-center gap-2 rounded-2xl px-3.5 py-2.5 bg-muted border border-border focus-within:ring-1 transition-shadow"
             style={{
-              backgroundColor: "rgba(255,255,255,0.07)",
-              border: "1px solid rgba(255,255,255,0.1)",
               "--tw-ring-color": "var(--brand)",
             } as React.CSSProperties}
           >
@@ -240,7 +238,7 @@ export default function FaqWidget() {
               onKeyDown={handleKeyDown}
               placeholder="Ask a question…"
               aria-label="Type your question"
-              className="flex-1 bg-transparent text-sm text-white placeholder:text-white/30 focus:outline-none"
+              className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
             />
             <button
               onClick={handleSend}
@@ -256,4 +254,6 @@ export default function FaqWidget() {
       </div>
     </>
   );
+
+  return createPortal(widget, document.body);
 }

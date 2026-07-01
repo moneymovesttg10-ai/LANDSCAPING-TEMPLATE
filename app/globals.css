@@ -55,10 +55,12 @@
   --brand-dark: #059669;
   --brand-light: #d1fae5;
   --brand-foreground: #ffffff;
-  /* Surface */
-  --surface-dark: #0f1117;
-  --surface-dark-2: #1a1d27;
+  /* Surface — light premium palette */
+  --surface-dark: #ffffff;
+  --surface-dark-2: #f8fafc;
+  --surface-muted: #f1f5f9;
   --charcoal: #1e293b;
+  --divider: oklch(0.91 0.005 240);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.12 0.01 240);
@@ -153,12 +155,14 @@
     --brand-dark: #059669;
     --brand-light: #d1fae5;
     --brand-foreground: #ffffff;
-    --surface-dark: #0b0f14;
-    --surface-dark-2: #141920;
+    --surface-dark: #ffffff;
+    --surface-dark-2: #f8fafc;
+    --surface-muted: #f1f5f9;
     --charcoal: #1e293b;
-    --shadow-brand: 0 8px 32px rgba(16, 185, 129, 0.25);
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
-    --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.08), 0 24px 64px rgba(0, 0, 0, 0.12);
+    --divider: oklch(0.91 0.005 240);
+    --shadow-brand: 0 4px 20px rgba(16, 185, 129, 0.22);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 24px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 40px rgba(0, 0, 0, 0.1);
   }
 }
 
@@ -193,5 +197,89 @@
 
   .section-pad {
     @apply py-24 lg:py-32;
+  }
+
+  @keyframes testimonials-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .testimonials-scroll {
+    animation: testimonials-scroll 45s linear infinite;
+  }
+
+  .testimonials-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  .testimonials-scroll-mask {
+    mask: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+    -webkit-mask: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-reveal-card {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .scroll-reveal-card.is-visible {
+    opacity: 0.88;
+    transform: translateY(0);
+  }
+
+  .scroll-reveal-card.is-visible:hover {
+    opacity: 1;
+    transform: translateY(-0.125rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal,
+    .scroll-reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .scroll-reveal-card.is-visible {
+      opacity: 0.88;
+    }
+
+    .scroll-reveal-card.is-visible:hover {
+      opacity: 1;
+    }
   }
 }

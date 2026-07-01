@@ -54,9 +54,9 @@ export default function LeadForm() {
   const field = BUSINESS_CONFIG.form.fields;
 
   const inputCls =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:border-white/20 transition-all duration-200 [color-scheme:dark]";
+    "w-full rounded-2xl border border-border bg-white px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:border-border transition-all duration-200";
   const selectCls =
-    "w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-sm text-white focus:outline-none focus:ring-2 focus:border-white/20 transition-all duration-200 appearance-none cursor-pointer [color-scheme:light]";
+    "w-full rounded-2xl border border-border bg-white px-4 py-3.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:border-border transition-all duration-200 appearance-none cursor-pointer";
   const inputStyle = { "--tw-ring-color": "var(--brand)", "--tw-ring-offset-width": "0px" } as React.CSSProperties;
   const optionCls = "bg-white text-slate-900";
 
@@ -64,7 +64,7 @@ export default function LeadForm() {
     <section
       id="contact"
       className="section-pad"
-      style={{ backgroundColor: "var(--surface-dark)" }}
+      style={{ backgroundColor: "var(--surface-dark-2)" }}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
@@ -77,12 +77,12 @@ export default function LeadForm() {
             Free Estimate
           </span>
           <h2
-            className="font-serif font-bold text-white text-balance leading-tight mb-4"
+            className="font-serif font-bold text-foreground text-balance leading-tight mb-4"
             style={{ fontSize: "clamp(2rem, 4vw, 3rem)", letterSpacing: "-0.02em" }}
           >
             {BUSINESS_CONFIG.form.heading}
           </h2>
-          <p className="text-white/50 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             {BUSINESS_CONFIG.form.subheading}
           </p>
         </div>
@@ -93,25 +93,24 @@ export default function LeadForm() {
           <div>
             {status === "success" ? (
               <div
-                className="rounded-3xl p-10 text-center border border-white/10"
-                style={{ backgroundColor: "rgba(255,255,255,0.04)" }}
+                className="rounded-3xl p-10 text-center bg-white shadow-card"
               >
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
-                  style={{ backgroundColor: "rgba(16,185,129,0.15)" }}
+                  style={{ backgroundColor: "var(--brand-light)" }}
                 >
                   <CheckCircle2
                     className="w-8 h-8"
                     style={{ color: "var(--brand)" }}
                   />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-white mb-3">
+                <h3 className="font-serif text-2xl font-bold text-foreground mb-3">
                   Request Received!
                 </h3>
-                <p className="text-white/50 mb-2">
+                <p className="text-muted-foreground mb-2">
                   Thanks for reaching out. We&apos;ll contact you shortly — typically within 24 hours.
                 </p>
-                <p className="text-white/50 mb-7">
+                <p className="text-muted-foreground mb-7">
                   For immediate assistance, please call us directly.
                 </p>
                 <a
@@ -128,14 +127,13 @@ export default function LeadForm() {
                 onSubmit={handleSubmit}
                 action={BUSINESS_CONFIG.formspreeUrl || "#"}
                 method="POST"
-                className="rounded-3xl p-7 sm:p-9 space-y-5 border border-white/10"
-                style={{ backgroundColor: "rgba(255,255,255,0.04)" }}
+                className="rounded-3xl p-7 sm:p-9 space-y-5 bg-white shadow-card"
                 noValidate
               >
                 {/* Name + Phone */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2">
+                    <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
                       {field.name} <span className="text-red-400" aria-hidden="true">*</span>
                     </label>
                     <input
@@ -151,7 +149,7 @@ export default function LeadForm() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2">
+                    <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
                       {field.phone} <span className="text-red-400" aria-hidden="true">*</span>
                     </label>
                     <input
@@ -170,7 +168,7 @@ export default function LeadForm() {
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2">
+                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
                     {field.email}
                   </label>
                   <input
@@ -187,7 +185,7 @@ export default function LeadForm() {
 
                 {/* Service select */}
                 <div>
-                  <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2">
+                  <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
                     {field.service} <span className="text-red-400" aria-hidden="true">*</span>
                   </label>
                   <select
@@ -208,7 +206,7 @@ export default function LeadForm() {
 
                 {/* Details */}
                 <div>
-                  <label htmlFor="details" className="block text-xs font-semibold uppercase tracking-widest text-white/50 mb-2">
+                  <label htmlFor="details" className="block text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
                     {field.details}
                   </label>
                   <textarea
@@ -248,7 +246,7 @@ export default function LeadForm() {
                   )}
                 </button>
 
-                <p className="text-xs text-center text-white/25">
+                <p className="text-xs text-center text-muted-foreground/60">
                   No spam, ever. Your information is private and secure.
                 </p>
               </form>
@@ -259,15 +257,14 @@ export default function LeadForm() {
           <div className="lg:sticky lg:top-28 space-y-5">
             {/* Phone CTA card */}
             <div
-              className="rounded-3xl p-6 border border-white/10"
-              style={{ backgroundColor: "rgba(255,255,255,0.05)" }}
+              className="rounded-3xl p-6 bg-white shadow-card"
             >
-              <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-4">
+              <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest mb-4">
                 Prefer to call?
               </p>
               <a
                 href={`tel:${BUSINESS_CONFIG.phone}`}
-                className="group flex items-center gap-4 text-white"
+                className="group flex items-center gap-4 text-foreground"
               >
                 <div
                   className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
@@ -276,23 +273,22 @@ export default function LeadForm() {
                   <Phone className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-bold text-xl tracking-tight leading-tight group-hover:text-white/80 transition-colors">
+                  <p className="font-bold text-xl tracking-tight leading-tight group-hover:text-foreground/80 transition-colors">
                     {BUSINESS_CONFIG.phone}
                   </p>
-                  <p className="text-white/40 text-xs mt-0.5">{BUSINESS_CONFIG.hours.weekdays}</p>
+                  <p className="text-muted-foreground text-xs mt-0.5">{BUSINESS_CONFIG.hours.weekdays}</p>
                 </div>
               </a>
-              <div className="mt-4 pt-4 border-t border-white/10">
-                <p className="text-white/35 text-xs">{BUSINESS_CONFIG.hours.saturday} &nbsp;·&nbsp; {BUSINESS_CONFIG.hours.sunday}</p>
+              <div className="mt-4 pt-4 border-t border-border">
+                <p className="text-muted-foreground text-xs">{BUSINESS_CONFIG.hours.saturday} &nbsp;·&nbsp; {BUSINESS_CONFIG.hours.sunday}</p>
               </div>
             </div>
 
             {/* Trust checklist */}
             <div
-              className="rounded-3xl p-6 border border-white/10"
-              style={{ backgroundColor: "rgba(255,255,255,0.05)" }}
+              className="rounded-3xl p-6 bg-white shadow-card"
             >
-              <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-5">
+              <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest mb-5">
                 Why homeowners choose us
               </p>
               <ul className="space-y-4">
@@ -305,18 +301,18 @@ export default function LeadForm() {
                   <li key={label} className="flex items-center gap-3">
                     <div
                       className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: "rgba(16,185,129,0.12)" }}
+                      style={{ backgroundColor: "var(--brand-light)" }}
                     >
                       <Icon className="w-3.5 h-3.5" style={{ color: "var(--brand)" }} aria-hidden="true" />
                     </div>
-                    <span className="text-sm text-white/60">{label}</span>
+                    <span className="text-sm text-foreground/70">{label}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* License line */}
-            <p className="text-xs text-white/25 text-center px-2">
+            <p className="text-xs text-muted-foreground/60 text-center px-2">
               {BUSINESS_CONFIG.license} &nbsp;·&nbsp; {BUSINESS_CONFIG.address}
             </p>
           </div>

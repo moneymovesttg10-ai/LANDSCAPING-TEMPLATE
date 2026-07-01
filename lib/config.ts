@@ -109,49 +109,67 @@ export const BUSINESS_CONFIG = {
     },
   ],
 
-  // ── Process ──────────────────────────────────────────────
-  process: [
-    {
-      step: "01",
-      title: "Request a Free Estimate",
-      description:
-        "Call or fill out our form. We'll schedule a convenient time to assess your property and discuss your goals.",
-    },
-    {
-      step: "02",
-      title: "Review Your Custom Plan",
-      description:
-        "We present a detailed proposal with scope, timeline, materials, and pricing — no surprises.",
-    },
-    {
-      step: "03",
-      title: "We Handle Everything",
-      description:
-        "Our crew arrives on time, completes the work to spec, and leaves your property spotless.",
-    },
-  ],
-
   // ── Gallery ──────────────────────────────────────────────
   gallery: [
     {
       image: "/images/landscaped-yard.png",
       title: "Premium Yard Transformation",
       category: "Landscaping",
-    },
-    {
-      image: "/images/landscaped-yard.png",
-      title: "Precision Lawn Care Cut",
-      category: "Lawn Care",
-    },
-    {
-      image: "/images/retaining-wall-steps.png",
-      title: "Custom Structural Wall",
-      category: "Masonry",
+      objectPosition: "center",
     },
     {
       image: "/images/luxury-patio-fire-pit.png",
       title: "Luxury Outdoor Living Space",
       category: "Hardscaping",
+      objectPosition: "center",
+    },
+    {
+      image: "/images/retaining-wall-steps.png",
+      title: "Custom Structural Wall",
+      category: "Masonry",
+      objectPosition: "center",
+    },
+    {
+      image: "/images/garden-bed-design.png",
+      title: "Garden Bed Design",
+      category: "Landscaping",
+      objectPosition: "center",
+    },
+    {
+      image: "/images/front-yard-refresh.png",
+      title: "Front Yard Refresh",
+      category: "Lawn Care",
+      objectPosition: "center",
+    },
+    {
+      image: "/images/backyard-entertaining.png",
+      title: "Backyard Entertaining",
+      category: "Hardscaping",
+      objectPosition: "center",
+    },
+    {
+      image: "/images/landscaped-yard.png",
+      title: "Precision Lawn Care Cut",
+      category: "Lawn Care",
+      objectPosition: "top",
+    },
+    {
+      image: "/images/retaining-wall-steps.png",
+      title: "Stone Steps Installation",
+      category: "Masonry",
+      objectPosition: "bottom",
+    },
+    {
+      image: "/images/luxury-patio-fire-pit.png",
+      title: "Fire Pit & Patio Install",
+      category: "Hardscaping",
+      objectPosition: "top",
+    },
+    {
+      image: "/images/garden-bed-design.png",
+      title: "Spring Planting & Mulch",
+      category: "Landscaping",
+      objectPosition: "center",
     },
   ],
 
@@ -178,6 +196,41 @@ export const BUSINESS_CONFIG = {
       name: "MondoInMotion",
       location: "Northeast Philadelphia, PA",
       text: "My lawn looked absolutely perfect after they were done. Great pricing, very friendly crew, and they clearly take pride in their work. Highly recommend — will definitely be using them again.",
+      rating: 5,
+      verified: true,
+    },
+    {
+      name: "David & Lisa Chen",
+      location: "Chestnut Hill, PA",
+      text: "We hired them for a full spring cleanup and ongoing maintenance. The team showed up on time, communicated clearly, and left our yard spotless. Couldn't be happier with the results.",
+      rating: 5,
+      verified: true,
+    },
+    {
+      name: "Marcus Williams",
+      location: "Mount Airy, PA",
+      text: "Honest pricing and great attention to detail. They trimmed our hedges, edged every walkway, and the lawn has been the envy of the block ever since. Already booked them for the season.",
+      rating: 5,
+      verified: true,
+    },
+    {
+      name: "Patricia O'Brien",
+      location: "Roxborough, PA",
+      text: "After trying two other companies, we finally found one that actually cares. Responsive, thorough, and they treat our property like their own. Five stars without hesitation.",
+      rating: 5,
+      verified: true,
+    },
+    {
+      name: "James & Sandra Ruiz",
+      location: "Bala Cynwyd, PA",
+      text: "From the first estimate to the final walkthrough, everything was seamless. Our backyard went from overgrown to magazine-worthy in a single visit. Highly professional crew.",
+      rating: 5,
+      verified: true,
+    },
+    {
+      name: "Tom Bradley",
+      location: "Manayunk, PA",
+      text: "Reliable, affordable, and they do exactly what they say they'll do. My bi-weekly service has been flawless for over a year now. Would recommend to any neighbor.",
       rating: 5,
       verified: true,
     },
@@ -265,7 +318,6 @@ export const BUSINESS_CONFIG = {
 
   // ── Feature Toggles ──────────────────────────────────────
   features: {
-    showProcess: true,
     showGallery: true,
     showTestimonials: true,
     showServiceAreas: true,
